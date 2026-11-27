@@ -13,6 +13,7 @@ can fall back to the generative art in images.py.
 from __future__ import annotations
 import io
 import json
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -29,10 +30,25 @@ class PhotoError(RuntimeError):
     """No photo could be fetched — caller should fall back to abstract art."""
 
 
-def _get(url: str, timeout: int = 30) -> bytes:
+def _get(url: str, timeout: int = 30, attempts: int = 4) -> bytes:
+    """GET with backoff on rate limits / transient server errors — Openverse's
+    anonymous tier returns 429 under load, which used to drop us straight to
+    the abstract-art fallback."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or i == attempts - 1:
+                raise
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            try:
+                delay = min(float(retry_after), 60.0) if retry_after else 0.0
+            except ValueError:
+                delay = 0.0
+            time.sleep(delay or 5 * 2 ** i)  # 5s, 10s, 20s
+    raise AssertionError("unreachable")
 
 
 def search_photo(query: str, min_width: int = 1100) -> dict:
