@@ -2,42 +2,6 @@
   "max_issues": 12,
   "issues": [
     {
-      "date": "2026-09-04",
-      "title": "The Week in Seed: The Biggest Checks Went to Keeping AI Safe and Powered",
-      "themes": [
-        "This week's two largest seed checks funded AI's own supply chain, not a product people use",
-        "Autonomous agents earned exception-only authority this week — even inside US intelligence work",
-        "A real drone incident, not a pitch deck, made the case for this week's counter-drone round"
-      ],
-      "companies": [
-        {
-          "name": "Physical Superintelligence",
-          "round": "$58M seed (led by Breakthrough Energy Ventures)",
-          "theme": "This week's two largest seed checks funded AI's own supply chain, not a product people use"
-        },
-        {
-          "name": "Air",
-          "round": "$50M seed, in two tranches (led by Sequoia Capital, then Greenoaks)",
-          "theme": "This week's two largest seed checks funded AI's own supply chain, not a product people use"
-        },
-        {
-          "name": "Catch",
-          "round": "$5M seed (co-led by Entrée Capital and Pitango)",
-          "theme": "Autonomous agents earned exception-only authority this week — even inside US intelligence work"
-        },
-        {
-          "name": "Aslan",
-          "round": "$20.8M seed (co-led by Khosla Ventures and XYZ Venture Capital)",
-          "theme": "Autonomous agents earned exception-only authority this week — even inside US intelligence work"
-        },
-        {
-          "name": "INLEAP Photonics",
-          "round": "€20M seed (led by UVC Partners)",
-          "theme": "A real drone incident, not a pitch deck, made the case for this week's counter-drone round"
-        }
-      ]
-    },
-    {
       "date": "2026-09-11",
       "title": "The Week in Seed: The Money Followed Proof, Not Promises",
       "themes": [
@@ -385,6 +349,43 @@
           "name": "Alecto",
           "round": "$20M (£15M) seed (led by Insight Partners)",
           "theme": "The AI-native firm goes straight to the consumer"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "The Week in Seed: Two Nine-Figure Seeds Bet Against the Default — Nvidia for Inference, Demonstrations for Robots",
+      "themes": [
+        "Inference is leaving the single-vendor GPU",
+        "Robot learning is betting on practice, not copying",
+        "Heavy industry is writing the first check for its own carbon problem",
+        "Retail investing gets an agent and a leaderboard"
+      ],
+      "companies": [
+        {
+          "name": "Marlowe",
+          "round": "$277M seed at a $1.15B valuation (led by Accel)",
+          "theme": "Inference is leaving the single-vendor GPU"
+        },
+        {
+          "name": "Embo",
+          "round": "$110M seed (led by Andreessen Horowitz)",
+          "theme": "Robot learning is betting on practice, not copying"
+        },
+        {
+          "name": "Lute",
+          "round": "$20M (€17.2M) pre-seed and seed (seed co-led by OTB Ventures and FORWARD.one)",
+          "theme": "Robot learning is betting on practice, not copying"
+        },
+        {
+          "name": "ARK Capture Solutions",
+          "round": "€5.4M+ seed (led by Aperam Ventures)",
+          "theme": "Heavy industry is writing the first check for its own carbon problem"
+        },
+        {
+          "name": "Supertake",
+          "round": "$20M seed (led by Adjacent)",
+          "theme": "Retail investing gets an agent and a leaderboard"
         }
       ]
     }
