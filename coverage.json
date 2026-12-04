@@ -2,31 +2,6 @@
   "max_issues": 12,
   "issues": [
     {
-      "date": "2026-09-11",
-      "title": "The Week in Seed: The Money Followed Proof, Not Promises",
-      "themes": [
-        "Hardware seed rounds arrived with the institution already in the room",
-        "An AI agent proved it could run a business function before anyone had to take the pitch on faith"
-      ],
-      "companies": [
-        {
-          "name": "Bluecore Energy",
-          "round": "$50M seed (led by Silverton Partners)",
-          "theme": "Hardware seed rounds arrived with the institution already in the room"
-        },
-        {
-          "name": "KVector",
-          "round": "£3.8M seed (led by a consortium including Midlands Mindforge and Mercia Ventures)",
-          "theme": "Hardware seed rounds arrived with the institution already in the room"
-        },
-        {
-          "name": "Fluencify",
-          "round": "$4.3M pre-seed (led by byFounders)",
-          "theme": "An AI agent proved it could run a business function before anyone had to take the pitch on faith"
-        }
-      ]
-    },
-    {
       "date": "2026-09-18",
       "title": "The Week in Seed: AI Agents Got Security Guards Before They Got a Killer App",
       "themes": [
@@ -386,6 +361,42 @@
           "name": "Supertake",
           "round": "$20M seed (led by Adjacent)",
           "theme": "Retail investing gets an agent and a leaderboard"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "The Week in Seed: A Billion-Dollar Seed Bought Researchers; the Smaller Checks Bought Supply Chains and Balance Sheets",
+      "themes": [
+        "Frontier AI labs are now financed by whoever owns the scarce input",
+        "The fusion and grid buildout is short a material, not a physics breakthrough",
+        "The physical economy is getting its own financial plumbing"
+      ],
+      "companies": [
+        {
+          "name": "Discovery Loop",
+          "round": "$1.2B seed (co-led by Radical Ventures and Khosla Ventures)",
+          "theme": "Frontier AI labs are now financed by whoever owns the scarce input"
+        },
+        {
+          "name": "Soket AI",
+          "round": "$27M seed (led by the IndiaAI Mission)",
+          "theme": "Frontier AI labs are now financed by whoever owns the scarce input"
+        },
+        {
+          "name": "Suprema",
+          "round": "€25M seed (co-led by Balderton and Vsquared)",
+          "theme": "The fusion and grid buildout is short a material, not a physics breakthrough"
+        },
+        {
+          "name": "Cenotian",
+          "round": "$48M pre-seed (led by Plural)",
+          "theme": "The physical economy is getting its own financial plumbing"
+        },
+        {
+          "name": "Initiativ",
+          "round": "€4M seed (co-led by ISAI and Vireo Ventures)",
+          "theme": "The physical economy is getting its own financial plumbing"
         }
       ]
     }
