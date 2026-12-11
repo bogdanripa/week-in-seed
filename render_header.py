@@ -59,6 +59,11 @@ def main():
 
     if not concept:
         raise SystemExit("photo fetch failed and header.json has no \"concept\" to fall back on.")
+    # a credit file left by an earlier (photo) attempt would now describe the
+    # wrong image — drop it so nobody credits a photo that isn't in the header
+    stale_credit = os.path.join(out_dir or ".", "header-credit.json")
+    if os.path.exists(stale_credit):
+        os.remove(stale_credit)
     abstract_header(concept, out_path, mood=mood)
     print(f"wrote {out_path} (abstract-art fallback)")
 

@@ -2,36 +2,6 @@
   "max_issues": 12,
   "issues": [
     {
-      "date": "2026-09-18",
-      "title": "The Week in Seed: AI Agents Got Security Guards Before They Got a Killer App",
-      "themes": [
-        "Agentic AI Got Its Own Security Industry Before It Got a Killer App",
-        "Enterprise AI's Seed Money Split Between the Model and the Middleman"
-      ],
-      "companies": [
-        {
-          "name": "Eve Security",
-          "round": "$7.5M seed, extension (led by Run Ventures)",
-          "theme": "Agentic AI Got Its Own Security Industry Before It Got a Killer App"
-        },
-        {
-          "name": "FAZE Security",
-          "round": "$6M seed (led by New Era Capital Partners)",
-          "theme": "Agentic AI Got Its Own Security Industry Before It Got a Killer App"
-        },
-        {
-          "name": "TypeSafe AI",
-          "round": "$40M seed (led by DCVC)",
-          "theme": "Enterprise AI's Seed Money Split Between the Model and the Middleman"
-        },
-        {
-          "name": "Hang Ten Systems",
-          "round": "$53M seed extension (led by Xora)",
-          "theme": "Enterprise AI's Seed Money Split Between the Model and the Middleman"
-        }
-      ]
-    },
-    {
       "date": "2026-09-25",
       "title": "The Week in Seed: AI Money Went to Whoever Could Prove Their Work",
       "themes": [
@@ -397,6 +367,37 @@
           "name": "Initiativ",
           "round": "€4M seed (co-led by ISAI and Vireo Ventures)",
           "theme": "The physical economy is getting its own financial plumbing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "title": "The Week in Seed: The Money Went to the Parts That Make AI Work in Production",
+      "themes": [
+        "Physical AI needs its own data stack before it needs bigger models",
+        "AI agents are being hired, not installed",
+        "The next AI hardware bottleneck is a hand-assembled laser"
+      ],
+      "companies": [
+        {
+          "name": "LatentWorlds",
+          "round": "$31M seed (led by Northzone)",
+          "theme": "Physical AI needs its own data stack before it needs bigger models"
+        },
+        {
+          "name": "Kora Security",
+          "round": "$20M seed (co-led by Team8 and Striker Venture Partners)",
+          "theme": "AI agents are being hired, not installed"
+        },
+        {
+          "name": "Concept",
+          "round": "$18M seed (led by Andreessen Horowitz)",
+          "theme": "AI agents are being hired, not installed"
+        },
+        {
+          "name": "Beacon Photonics",
+          "round": "$20M seed (led by Playground Global)",
+          "theme": "The next AI hardware bottleneck is a hand-assembled laser"
         }
       ]
     }
