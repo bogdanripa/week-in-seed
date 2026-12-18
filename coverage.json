@@ -2,42 +2,6 @@
   "max_issues": 12,
   "issues": [
     {
-      "date": "2026-09-25",
-      "title": "The Week in Seed: AI Money Went to Whoever Could Prove Their Work",
-      "themes": [
-        "Insurance Keeps Being AI's Best-Behaved Customer",
-        "Agents Are Getting Named Badges, Not Just API Keys",
-        "The New AI Product Is the Check, Not the Output"
-      ],
-      "companies": [
-        {
-          "name": "Soteris",
-          "round": "$8M seed (led by Spider Capital)",
-          "theme": "Insurance Keeps Being AI's Best-Behaved Customer"
-        },
-        {
-          "name": "Beagle Labs",
-          "round": "$4.1M pre-seed (led by Chingona Ventures)",
-          "theme": "Insurance Keeps Being AI's Best-Behaved Customer"
-        },
-        {
-          "name": "Ando",
-          "round": "$20M seed (led by Accel, Index Ventures and Emergence Capital)",
-          "theme": "Agents Are Getting Named Badges, Not Just API Keys"
-        },
-        {
-          "name": "Ekai",
-          "round": "$1.7M pre-seed (led by Misneach)",
-          "theme": "The New AI Product Is the Check, Not the Output"
-        },
-        {
-          "name": "F13",
-          "round": "$5M pre-seed (led by Credo Ventures and Point Nine Capital)",
-          "theme": "The New AI Product Is the Check, Not the Output"
-        }
-      ]
-    },
-    {
       "date": "2026-10-02",
       "title": "The Week in Seed: The Money Went to the Senses — Touch, Identity and Measurement",
       "themes": [
@@ -398,6 +362,37 @@
           "name": "Beacon Photonics",
           "round": "$20M seed (led by Playground Global)",
           "theme": "The next AI hardware bottleneck is a hand-assembled laser"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The Week in Seed: AI's Queue Moved From the Chip Fab to the Substation",
+      "themes": [
+        "AI's scarcest input is a grid connection, so seed money is chasing megawatts already built",
+        "Service agents need a customer record before they need a smarter model",
+        "The memory wall is getting a photonic bet"
+      ],
+      "companies": [
+        {
+          "name": "Calcore",
+          "round": "€31M seed (led by Serena and Impala)",
+          "theme": "AI's scarcest input is a grid connection, so seed money is chasing megawatts already built"
+        },
+        {
+          "name": "Neuralwatt",
+          "round": "$7M seed (led by Blue Bear Capital)",
+          "theme": "AI's scarcest input is a grid connection, so seed money is chasing megawatts already built"
+        },
+        {
+          "name": "Mentiora",
+          "round": "€12M seed (led by OneTarget)",
+          "theme": "Service agents need a customer record before they need a smarter model"
+        },
+        {
+          "name": "MemStera",
+          "round": "€2.5M pre-seed (led by Positron Ventures)",
+          "theme": "The memory wall is getting a photonic bet"
         }
       ]
     }
