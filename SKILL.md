@@ -128,7 +128,8 @@ or repeat the same TAM hedge word-for-word five times. If a
 ## 3. Render the header image
 
 Photorealistic and grounded in reality: the header is a **real photograph**
-(openly licensed, fetched from Openverse — no API key) of a concrete scene
+(openly licensed, fetched from Openverse, or Wikimedia Commons when Openverse is
+rate-limited — no API key) of a concrete scene
 matching the week's dominant theme. Not abstract art, not a chart. Write
 `header.json`:
 

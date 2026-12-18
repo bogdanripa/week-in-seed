@@ -8,7 +8,7 @@ header.json:
    "mood": "ember|deep|dawn|moss|solar|mist"}   # mood optional
 
 Preferred path: a REAL photograph (photorealistic, grounded in reality) found
-on Openverse via photo_query — public-domain/CC0 preferred, CC-BY accepted.
+on Openverse (Wikimedia Commons as fallback) via photo_query — public-domain/CC0 preferred, CC-BY accepted.
 On success a header-credit.json is written next to the image with attribution;
 add the credit line to the article when the license requires it.
 
@@ -54,7 +54,7 @@ def main():
             if credit["attribution_required"]:
                 print("attribution REQUIRED — add to the article footer:\n"
                       f"*Header photo: \"{credit['title']}\" by {credit['creator']}, "
-                      f"[{credit['license']}]({credit['license_url']}), via [Openverse]({credit['source_url']}).*")
+                      f"[{credit['license']}]({credit['license_url']}), via [{credit.get('via', 'Openverse')}]({credit['source_url']}).*")
             return
 
     if not concept:

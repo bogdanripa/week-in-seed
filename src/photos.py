@@ -1,7 +1,8 @@
 """photos.py — fetches a real, openly-licensed photograph for the issue header.
 
 Photorealistic by construction: the header is an actual photo of a real-world
-scene, found on Openverse (no API key needed) with a concrete search query
+scene, found on Openverse, or Wikimedia Commons when Openverse is rate-limited
+(no API key needed for either) with a concrete search query
 distilled from the week's dominant theme. Public-domain/CC0 images are
 preferred, CC-BY accepted; the caller gets attribution metadata back and must
 credit the photographer in the article when the license requires it.
@@ -13,6 +14,7 @@ can fall back to the generative art in images.py.
 from __future__ import annotations
 import io
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -44,14 +46,83 @@ def _get(url: str, timeout: int = 30, attempts: int = 4) -> bytes:
                 raise
             retry_after = e.headers.get("Retry-After") if e.headers else None
             try:
-                delay = min(float(retry_after), 60.0) if retry_after else 0.0
+                delay = float(retry_after) if retry_after else 0.0
             except ValueError:
                 delay = 0.0
+            if delay > 120:
+                # a daily quota is exhausted (Openverse's anonymous tier allows
+                # only ~10 searches/day per IP); waiting won't help this run
+                raise
             time.sleep(delay or 5 * 2 ** i)  # 5s, 10s, 20s
     raise AssertionError("unreachable")
 
 
 def search_photo(query: str, min_width: int = 1100) -> dict:
+    """Openverse first; Wikimedia Commons if Openverse is rate-limited or empty."""
+    try:
+        return search_openverse(query, min_width)
+    except PhotoError as e:
+        print(f"[warn] {e} — trying Wikimedia Commons")
+        return search_commons(query, min_width)
+
+
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+
+
+def _commons_license(short_name: str) -> str | None:
+    """Map Commons' LicenseShortName onto our pdm/cc0/by ranks (None = skip).
+    Share-alike and non-commercial licenses are excluded, as on Openverse."""
+    n = (short_name or "").strip().lower()
+    if n.startswith("public domain") or n.startswith("pd"):
+        return "pdm"
+    if n.startswith("cc0"):
+        return "cc0"
+    if re.fullmatch(r"cc[ -]by[ -]\d(\.\d)?( [a-z]+)?", n):
+        return "by"
+    return None
+
+
+def search_commons(query: str, min_width: int = 1100) -> dict:
+    """Return the best Wikimedia Commons photo for `query`, shaped like an
+    Openverse result (url/width/height/license/title/creator/...). No API key."""
+    params = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": "6", "gsrlimit": "30",
+        "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1600",
+    })
+    try:
+        data = json.loads(_get(f"{COMMONS_API}?{params}"))
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        raise PhotoError(f"Wikimedia Commons search failed: {e}") from e
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(),
+                   key=lambda p: p.get("index", 0))
+    candidates = []
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = _commons_license((meta.get("LicenseShortName") or {}).get("value", ""))
+        w, h = info.get("width") or 0, info.get("height") or 0
+        if (lic and info.get("mime") in ("image/jpeg", "image/png")
+                and w >= min_width and h and w / h >= 1.2):
+            creator = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
+            candidates.append({
+                "url": info.get("thumburl") or info.get("url"),
+                "width": w, "height": h, "license": lic,
+                "license_url": (meta.get("LicenseUrl") or {}).get("value", ""),
+                "title": p.get("title", "").removeprefix("File:").rsplit(".", 1)[0],
+                "creator": creator or "unknown",
+                "foreign_landing_url": info.get("descriptionurl"),
+                "_rank": p.get("index", 0),
+                "provider": "Wikimedia Commons",
+            })
+    if not candidates:
+        raise PhotoError(f"no usable Wikimedia Commons results for query {query!r}")
+    # keep search relevance as the main signal; license only breaks near-ties
+    candidates.sort(key=lambda r: (r["_rank"] // 5, _LICENSE_RANK[r["license"]]))
+    return candidates[0]
+
+
+def search_openverse(query: str, min_width: int = 1100) -> dict:
     """Return the best Openverse result for `query` (a concrete, photographable
     real-world scene — 'container ship port cranes', not 'innovation')."""
     base = {"q": query, "license": "pdm,cc0,by", "page_size": "20"}
@@ -121,4 +192,5 @@ def photo_header(query: str, out_path: str,
         "license_url": meta.get("license_url") or "",
         "source_url": meta.get("foreign_landing_url") or meta.get("url"),
         "attribution_required": lic == "by",
+        "via": meta.get("provider", "Openverse"),
     }

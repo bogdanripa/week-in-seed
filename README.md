@@ -40,7 +40,7 @@ startup gets:
 
 Every company name links to its homepage and every round to its announcement —
 only URLs the research actually opened, never guessed. The header is a real,
-openly licensed photograph (Openverse, no API key) of a concrete scene from the
+openly licensed photograph (Openverse, Wikimedia Commons fallback; no API key) of a concrete scene from the
 week's dominant theme; CC-BY photos get a credit line in the article.
 
 See the latest edition in `issues/` for a real generated example.
@@ -56,7 +56,7 @@ See the latest edition in `issues/` for a real generated example.
 | `update_coverage.py` | CLI: folds a finished issue into `coverage.json` |
 | `coverage.json` | Rolling last-12-issues summary (themes + companies) — the dedupe memory |
 | `issues/` | Archive of record: every published edition |
-| `src/photos.py` | Openverse photo fetcher: query → CC-licensed photo + attribution |
+| `src/photos.py` | Openverse (+ Wikimedia Commons fallback) photo fetcher: query → CC-licensed photo + attribution |
 | `src/images.py` | Generative abstract-art renderer (header fallback) |
 | `src/coverage.py` | Parser + summary logic behind `update_coverage.py` |
 | `src/publish.py` | Markdown → Substack blocks; tagging + publishing |
