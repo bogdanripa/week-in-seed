@@ -2,32 +2,6 @@
   "max_issues": 12,
   "issues": [
     {
-      "date": "2026-10-02",
-      "title": "The Week in Seed: The Money Went to the Senses — Touch, Identity and Measurement",
-      "themes": [
-        "Robots have a brain problem solved and a hand problem open",
-        "Identity is being rebuilt for software that isn't a person",
-        "Space's next bottleneck is knowing exactly where everything is"
-      ],
-      "companies": [
-        {
-          "name": "Tangent Robotics",
-          "round": "$4.5M pre-seed (led by Fly Ventures and Toyota Ventures)",
-          "theme": "Robots have a brain problem solved and a hand problem open"
-        },
-        {
-          "name": "Rig Security",
-          "round": "$12M seed (co-led by Ten Eleven Ventures and Brightmind Partners)",
-          "theme": "Identity is being rebuilt for software that isn't a person"
-        },
-        {
-          "name": "Foundational",
-          "round": "£8.2M pre-seed (backed by Inflection, BACKED, Final Frontier, Adjacent and Type One Ventures; no lead disclosed)",
-          "theme": "Space's next bottleneck is knowing exactly where everything is"
-        }
-      ]
-    },
-    {
       "date": "2026-10-09",
       "title": "The Week in Seed: Before the Robots Ship, Someone Has to Test Them — and Before the Agents Scale, Someone Has to Have Customers",
       "themes": [
@@ -393,6 +367,37 @@
           "name": "MemStera",
           "round": "€2.5M pre-seed (led by Positron Ventures)",
           "theme": "The memory wall is getting a photonic bet"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Week in Seed: Four European Rounds Bet Against Renting AI From Someone Else's Cloud",
+      "themes": [
+        "Inference is moving to where the data already sits",
+        "The agent's operating layer is becoming something you host",
+        "Defensive cyber AI is becoming a supply-security question"
+      ],
+      "companies": [
+        {
+          "name": "Desert Ant Labs",
+          "round": "€21M seed (co-led by Plural and Relentless)",
+          "theme": "Inference is moving to where the data already sits"
+        },
+        {
+          "name": "OASYS NOW",
+          "round": "€3M seed (led by Royalis Investments and InnovationQuarter Capital)",
+          "theme": "Inference is moving to where the data already sits"
+        },
+        {
+          "name": "Earendil",
+          "round": "$25M seed (led by Union Square Ventures, Accel and Balderton)",
+          "theme": "The agent's operating layer is becoming something you host"
+        },
+        {
+          "name": "Sablefell",
+          "round": "$7M pre-seed (led by Balderton)",
+          "theme": "Defensive cyber AI is becoming a supply-security question"
         }
       ]
     }
